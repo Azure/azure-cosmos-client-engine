@@ -60,18 +60,11 @@ pub struct Query {
 }
 
 #[derive(Clone, Debug, Deserialize)]
-#[cfg_attr(
-    feature = "python_conversions",
-    derive(pyo3::FromPyObject),
-    pyo3(from_item_all)
-)]
 #[serde(rename_all = "camelCase")]
 pub struct PartitionKeyRange {
     id: String,
-    #[cfg_attr(feature = "python_conversions", pyo3(item("minInclusive")))]
     min_inclusive: String,
     #[allow(dead_code)]
-    #[cfg_attr(feature = "python_conversions", pyo3(item("maxExclusive")))]
     max_exclusive: String,
 }
 
@@ -94,7 +87,6 @@ impl PartitionKeyRange {
 /// This value is returned when the pipeline needs more data to continue processing.
 /// It contains the information necessary for the caller to make an HTTP request to the Cosmos APIs to fetch the next batch of data.
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "python_conversions", derive(pyo3::IntoPyObject))]
 pub struct DataRequest {
     /// A unique identifier for this request that can be used to match it with it's response.
     pub id: u64,

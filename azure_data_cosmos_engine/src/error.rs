@@ -57,9 +57,6 @@ pub enum ErrorKind {
     /// Indicates that the query cannot be executed by this pipeline.
     InvalidQuery,
 
-    /// Indicates that a Python error occurred. The source of the error will be the original Python error.
-    PythonError,
-
     /// Indicates that an illegal argument was provided.
     IllegalArgumentError,
 }
@@ -77,7 +74,6 @@ impl Display for ErrorKind {
             ErrorKind::ArithmeticOverflow => write!(f, "arithmetic overflow occurred"),
             ErrorKind::InvalidRequestId => write!(f, "invalid request ID provided"),
             ErrorKind::InvalidQuery => write!(f, "invalid query"),
-            ErrorKind::PythonError => write!(f, "python error"),
             ErrorKind::IllegalArgumentError => write!(f, "illegal argument provided"),
             ErrorKind::UnsupportedFeature => write!(f, "unsupported feature"),
         }
@@ -168,32 +164,6 @@ impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         let source = self.source.as_ref()?;
         Some(&**source)
-    }
-}
-
-#[cfg(feature = "python_conversions")]
-impl From<pyo3::PyErr> for Error {
-    fn from(err: pyo3::PyErr) -> Self {
-        ErrorKind::PythonError.with_source(err)
-    }
-}
-
-#[cfg(feature = "python_conversions")]
-impl From<Error> for pyo3::PyErr {
-    fn from(err: Error) -> Self {
-        use std::error::Error;
-        if err.kind() == ErrorKind::PythonError {
-            if err.source().is_none() {
-                return pyo3::PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(err.to_string());
-            }
-            let err = err.into_source().expect("we just checked that it was Some");
-            let err = err
-                .downcast::<pyo3::PyErr>()
-                .expect("PythonError's source must be a PyErr");
-            *err
-        } else {
-            pyo3::PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(err.to_string())
-        }
     }
 }
 

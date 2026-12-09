@@ -44,12 +44,6 @@ The `azcosmoscx` Go package, found in the `go/azcosmoscx` directory, is a Go pac
 If you consider `cosmoscx` the "Rust-to-C" wrapper, this is the "C-to-Go" wrapper that results in a Go package that can call Rust code.
 This package uses Cgo to interoperate with the `cosmoscx` library, and exports a Go API that implements the (currently-unstable) `QueryEngine` interface provided by the standard Azure Cosmos Go SDK.
 
-### `azure_cosmoscx` Python package
-
-The `azure_cosmoscx` Python package, found in the `python` directory, is a Python native extension, written in Rust using [maturin](https://maturin.rs/) and [PyO3](https://pyo3.rs/), that wraps the `azure_data_cosmos_engine` crate
-and provides a Python API that can be used from Python code.
-This is mostly a proof-of-concept, and is not currently funded or supported, but provides an example of a second integration between a language-specific SDK and the Cosmos Client Engine.
-
 ## Query Pipeline
 
 The Query Pipeline is one of the features provided by the Cosmos Client Engine.

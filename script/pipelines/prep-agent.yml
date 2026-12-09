@@ -20,9 +20,6 @@ parameters:
   - name: IsReleaseBuild
     type: boolean
     default: false
-  - name: IncludePython
-    type: boolean
-    default: true
 
 steps:
   - ${{ if ne(parameters.DpkgArchitecture, '') }}:
@@ -45,13 +42,6 @@ steps:
     displayName: "Install Go $(GO_VERSION)"
     inputs:
       version: $(GO_VERSION)
-
-  - ${{ if eq(parameters.IncludePython, true) }}:
-      - task: UsePythonVersion@0
-        inputs:
-          versionSpec: $(PY_VERSION)
-          addToPath: true
-        displayName: "Use Python $(PY_VERSION)"
 
   - ${{ if ne(parameters.RustTarget, '') }}:
       - ${{ if eq(parameters.IsReleaseBuild, true) }}:

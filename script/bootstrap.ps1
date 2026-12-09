@@ -23,20 +23,6 @@ if (!(Test-Command just)) {
     cargo install just
 }
 
-if (Test-Command python) {
-    Write-Host "Installing Python build tools..."
-    if (-not (Test-Command "maturin")) {
-        pip install maturin
-    }
-    if (-not (Test-Command "poetry")) {
-        pip install poetry
-    }
-    poetry config virtualenvs.in-project true
-
-    Write-Host "Installing Python dependencies..."
-    poetry -C "./python" install
-}
-
 $hostTarget = ((rustc -vV | Select-String "host: ") -split ':')[1].Trim()
 Write-Host "Installing Rust dependencies using host target '$hostTarget' ..."
 if (-not (Test-Command "cbindgen")) {

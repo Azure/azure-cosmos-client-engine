@@ -37,10 +37,6 @@ engine: engine_rust engine_c
 engine_rust:
   cargo build --package "azure_data_cosmos_engine" --profile {{ cargo_profile }}
 
-# Builds the Python wrapper around the Rust engine. (Currently disabled)
-engine_python:
-  poetry -C ./python run maturin develop --profile {{ cargo_profile }} --target {{ build_target }}
-
 _copy_import_command := if import_lib_filename != "" {
   "Copy-Item " + target_dir / import_lib_filename + " " + artifacts_dir / "lib" / import_lib_filename
 } else {
@@ -72,13 +68,8 @@ test: test_rust test_go
 
 # Tests the Rust engine.
 test_rust:
-  # We don't use '--all-features' because the 'python_conversions' feature depends on libpython, which is not available unless we're building with maturin.
   cargo test --profile {{ cargo_profile }} --package "azure_data_cosmos_engine" --package cosmoscx
   cargo doc --profile {{ cargo_profile }} --no-deps --workspace
-
-# Tests the Python wrapper around the Rust engine. (Currently disabled)
-test_python:
-  poetry -C ./python run python -m pytest -rP .
 
 # Tests the Go wrapper around the Rust engine.
 test_go:
@@ -91,10 +82,6 @@ query_test: query_test_rust query_test_go
 # Runs end-to-end query tests for the Rust engine.
 query_test_rust test="":
   cargo test --profile {{ cargo_profile }} --package query-tests -- --nocapture --test-threads 1 {{ test }}
-
-# Runs end-to-end query tests for the Python wrapper. (Currently disabled)
-query_test_python:
-  poetry -C ./python run python -m pytest -rP ./test/query-tests
 
 # Runs end-to-end query tests for the Go wrapper.
 query_test_go test="":
@@ -133,5 +120,4 @@ _fmt fix:
     -ignore 'target/**' \
     -ignore 'script/**' \
     -ignore 'artifacts/**' \
-    -ignore 'python/.venv/**' \
     .
