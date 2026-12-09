@@ -19,9 +19,6 @@ parameters:
   - name: RunGoTests
     type: boolean
     default: true
-  - name: IncludePython
-    type: boolean
-    default: true
   - name: VendorForGo
     type: boolean
     default: true
@@ -35,7 +32,6 @@ steps:
       RustTarget: ${{ parameters.RustTarget }}
       HostIsWindows: ${{ parameters.HostIsWindows }}
       UseMicrosoftToolchain: ${{ parameters.UseMicrosoftToolchain }}
-      IncludePython: ${{ parameters.IncludePython }}
       CrossCompiler: ${{ parameters.CrossCompiler }}
       DpkgArchitecture: ${{ parameters.DpkgArchitecture }}
       CargoCache: true

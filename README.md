@@ -10,7 +10,6 @@ This repo contains several components:
 * `azure_data_cosmos_engine` - A Rust library that implements the core functionality of the engine and exports a pure Rust API.
 * `baselines` - A set of query correctness data, and a .NET application to generate that data.
 * `cosmoscx` - A Rust `cdylib`/`staticlib` that exposes a C API, `libcosmoscx`, for the engine, which can be used by other languages.
-* `python` - A Python module, using [PyO3](https://pyo3.rs) and built with [Maturin](https://maturin.rs), that wraps the Rust engine and provides a Pythonic interface to the engine.
 * `go/azcosmoscx` - A Go module that wraps `libcosmoscx` and provides a Go interface to the engine.
 * `include` - A C header file, `cosmoscx.h`, that defines the C API for the engine. This is generated from the Rust code using [cbindgen](https://github.com/mozilla/cbindgen)
 
@@ -38,11 +37,10 @@ If you are unable to use a Codespace or Dev Container, you will need to install 
 
 * Rust 1.80.0 or later
 * Go 1.23 or later
-* Python 3.13 or later (do not create a virtual environment manually, as the bootstrap script will do this for you)
 * PowerShell 7 or later on ALL PLATFORMS (our build scripts use PowerShell, even on non-Windows platforms)
 * [Just](https://github.com/casey/just) command runner
 
-Once you have those dependencies, run `script/bootstrap.ps1` to check your dependencies, install additional dependencies (such as [Maturin](https://maturin.rs), for building Python modules), and set up the dev environment.
+Once you have those dependencies, run `script/bootstrap.ps1` to check your dependencies, install additional build tools (such as [cbindgen](https://github.com/mozilla/cbindgen)), and set up the dev environment.
 
 ## Reviewing API docs
 
@@ -50,10 +48,6 @@ A lot of our documentation can be found within the Rust code itself, using doc c
 To view this documentation, you can run `cargo doc` to generate docs locally and open them in your browser.
 
 ## Building
-
-While it's possible to build the engine and non-Python bindings without it, we still highly recommend entering the python virtual environment before working in the repo.
-You can do that by running `source .venv/bin/activate` from the root of the repository after bootstrapping with `script/bootstrap`.
-Alternatively, you can use the [`direnv` tool](https://github.com/direnv/direnv) to automatically activate the virtual environment when you enter the directory.
 
 We use a `Justfile` to simplify the build process. To build the engine and run all tests on language bindings, simply run `just` from anywhere in the repository.
 
@@ -86,17 +80,6 @@ native/native.go:9:11: fatal error: 'cosmoscx.h' file not found
 FAIL    github.com/Azure/azure-cosmos-client-engine/go/engine/native [build failed]
 FAIL
 ```
-
-### Building and testing Python (currently disabled)
-
-> [!NOTE]
-> For now, the Python module we create is named `azure_cosmoscx`.
-> At some point before release, we may rearrange this so that we create a module named `azure.cosmos.client_engine` instead.
-> However, this requires changes to the `azure.cosmos` package (to support being a namespace module), which is in the Azure SDK for Python repository.
-
-> [!NOTE]
-> The Python build is currently disabled as it depends on not-yet-merged changes to the Python SDK.
-
 
 ## Contributing
 

@@ -73,7 +73,6 @@ impl From<ErrorKind> for ResultCode {
             ErrorKind::ArithmeticOverflow => ResultCode::ArithmeticOverflow,
             ErrorKind::InvalidRequestId => ResultCode::InvalidRequestId,
             ErrorKind::InvalidQuery => ResultCode::InvalidQuery,
-            ErrorKind::PythonError => ResultCode::InternalError,
             ErrorKind::UnsupportedFeature => ResultCode::UnsupportedFeature,
             ErrorKind::IllegalArgumentError => ResultCode::IllegalArgumentError,
         }

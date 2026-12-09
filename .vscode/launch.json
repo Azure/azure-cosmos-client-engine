@@ -11,16 +11,6 @@
             "pid": "${command:pickMyProcess}" // use ${command:pickProcess} to pick other users' processes
         },
         {
-            "name": "Launch Python Sample",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/python/sample.py",
-            "console": "integratedTerminal",
-            "args": [
-                "SELECT c.categoryId, c.name FROM c ORDER BY c.name OFFSET 5 LIMIT 5"
-            ]
-        },
-        {
             "name": "Launch Go Sample",
             "type": "go",
             "request": "launch",

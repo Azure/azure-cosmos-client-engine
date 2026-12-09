@@ -20,5 +20,4 @@ RUN cargo install --locked \
     cbindgen \
     cargo-watch \
     http-server \
-    just \
-    maturin
+    just
